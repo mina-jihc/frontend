@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Job Listings</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+          Arial, sans-serif;
+        background-color: hsl(180, 100%, 93%);
+      }
+      .top {
+        background: url(images/bg-header-desktop.svg);
+        background-repeat: no-repeat;
+        height: 170px;
+        background-color: hsl(180, 29%, 50%);
+        background-size: cover;
+      }
+      .card {
+        background-color: rgb(242, 247, 252);
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        width: 800px;
+        height: 100px;
+        align-items: center;
+        box-shadow: 1px 2px 3px 2px hsl(180, 29%, 50%);
+        border-radius: 6px;
+      }
+      .right p {
+        background-color: hsl(180, 29%, 50%, 0.2);
+        color: hsl(180, 29%, 50%);
+        font-weight: 900;
+        border-radius: 8px;
+        padding: 6px;
+      }
+      .left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .right {
+        display: flex;
+        gap: 20px;
+      }
+      .main {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: 60px;
+        gap: 30px;
+      }
+      .newnew {
+        background-color: hsl(180, 29%, 50%);
+        border-radius: 18px;
+        padding: 6px 10px;
+        color: white;
+        font-weight: bold;
+        margin-left: 8px;
+      }
+
+      .featuredfeat {
+        background-color: black;
+        border-radius: 18px;
+        padding: 6px 10px;
+        color: white;
+        font-weight: bold;
+        margin-left: 8px;
+      }
+      .sosz {
+        color: hsl(180, 8%, 52%);
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="top"></div>
+      <div class="main">
+        <!-- <div class="card">
+      <div class="left">
+        <img src="images/photosnap.svg" alt="" width="60px">
+        <div class="left-soz">
+          <p style="font-weight: 600;">Photosnap  <span style="background-color: hsl(180, 29%, 50%); border-radius: 18px; padding: 6px; color: white;">NEW</span> <span style="background-color: black; color: white; border-radius: 18px; padding: 6px;"> FEATURED</span></p>
+          <p>Senior Fromdtwjd</p>
+          <p>1d ago Full Time</p>
+        </div>
+      </div>
+      <div class="right">
+        <p>FrontEnd</p>
+        <p>Senior</p>
+        <p>HTML</p>
+        <p>CSS</p>
+        <p>Javascript</p>
+      </div>
+    </div> -->
+      </div>
+    </div>
+    <script>
+const box = document.querySelector(".main");
+const URL = "./data.json";
+
+window.addEventListener("load", async function () {
+  const promise = await fetch(URL);
+  const data = await promise.json();
+
+  for (let i = 0; i < data.length; i++) {
+    const card = document.createElement("div");
+
+    const newLabel = data[i].new === true ? `<span class="newnew">NEW</span>` : "";
+    const featuredLabel = data[i].featured === true ? `<span class="featuredfeat">FEATURED</span>` : "";
+
+    card.innerHTML = `
+      <div class="card" id="${data[i].id}">
+        <div class="left">
+          <img src="${data[i].logo}" alt="" width="60px">
+          <div class="left-soz">
+            <p class="company" style="color: hsl(180, 29%, 50%); font-weight: 900;">
+              ${data[i].company} ${newLabel} ${featuredLabel}
+            </p>
+            <strong>${data[i].position}</strong>
+            <p class="sosz">${data[i].postedAt} . ${data[i].contract} . ${data[i].location}</p>
+          </div>
+        </div>
+        <div class="right">
+          <span style="background-color: hsl(180, 90%, 95%); border-radius: 6px; padding: 8px; color: hsl(180, 29%, 50%)" class="span1">${data[i].role}</span>
+          <span style="background-color: hsl(180, 90%, 95%); border-radius: 6px; padding: 8px; color: hsl(180, 29%, 50%)" class="level">${data[i].level}</span>
+          ${data[i].languages[0] ? `<span style="background-color: hsl(180, 90%, 95%); border-radius: 6px; padding: 8px; color: hsl(180, 29%, 50%)" class="languages1">${data[i].languages[0]}</span>` : ""}
+          ${data[i].languages[1] ? `<span style="background-color: hsl(180, 90%, 95%); border-radius: 6px; padding: 8px; color: hsl(180, 29%, 50%)" class="languages2">${data[i].languages[1]}</span>` : ""}
+          ${data[i].languages[2] ? `<span style="background-color: hsl(180, 90%, 95%); border-radius: 6px; padding: 8px; color: hsl(180, 29%, 50%)" class="languages3">${data[i].languages[2]}</span>` : ""}
+        </div>
+      </div>
+    `;
+    box.appendChild(card);
+
+    let spans = card.querySelectorAll(".right span");
+    
+    spans[0].addEventListener("click", function () {
+      let clickedrole = spans[0].textContent;
+      let allCards = document.querySelectorAll(".card");
+      for (let j = 0; j < allCards.length; j++) {
+        let role = allCards[j].querySelector(".span1").textContent;
+        if (role !== clickedrole) {
+          allCards[j].style.display = "none";
+        }
+      }
+    });
+
+    spans[1].addEventListener("click", function () {
+      let clickedlevel = spans[1].textContent;
+      let allCards = document.querySelectorAll(".card");
+      for (let j = 0; j < allCards.length; j++) {
+        let level = allCards[j].querySelector(".level").textContent;
+        if (level !== clickedlevel) {
+          allCards[j].style.display = "none";
+        }
+      }
+    });
+  }
+});
+    </script>
+  </body>
+</html>
